@@ -1,0 +1,33 @@
+{
+  "author": "杨林",
+  "versions": [
+    "FUSION",
+    "MP_S",
+    "B",
+    "CNN"
+  ],
+  "policy": "complement",
+  "primary": "按保持期正例首次正确和负例未触发的合计片段数比较 FUSION 与 MP_S，同分记平。B 与 CNN 是独立参考。",
+  "sha256": {
+    "fusion_blind.py": "d98d5e55082367ee033fffba5fd62f3d1c1ad7878f68996b08570c7afec58e54",
+    "融合盲测清单.json": "7e0c6e18de08a5e0dc8384923dcf949cb1649a1eb172e93290cf410d373e6f7e",
+    "models/tiny_rps.pt": "37475e2d2188c8b56bd896a28289319b19a3ed6121c59734a8e1cc37d9bb756f",
+    "models/gesture_recognizer.task": "97952348cf6a6a4915c2ea1496b4b37ebabc50cbbf80571435643c455f2b0482",
+    "rps_hl/__init__.py": "07efe79d688d20ab439f8daea9e04f976fcd5980938de6cb861bd92f6330cfe9",
+    "rps_hl/capture.py": "615e14b2e07591fd117489aa0f8ec2550771ef45981a996b9c4e684d142baae3",
+    "rps_hl/compare.py": "b9af3f32d925320d90c77655bb87c90830d8d5d0e390ce2f6eb514504ffda267",
+    "rps_hl/evaluate.py": "d60ddbe63fe8d8bda2e791d67cce4507bbe93b695e5c9c139cda9479fb1eac43",
+    "rps_hl/play.py": "1cd0bf2de2614023208c127bdeeaa7ff3a255efa2f3a54b881d6e19c89e2200d",
+    "rps_hl/practice.py": "9fd5f5341acc272e92d915a203265308c658c4e806c81ba3d540da6d4e58ac39",
+    "rps_hl/recognizers/__init__.py": "baf5ca30e510c39ebcb6cb1b1e8290d6930dbc21e54c270809a001397f6102e6",
+    "rps_hl/recognizers/fusion.py": "c94b75823d0a796423d7428e3d0ab08270e16f0394625d71518945357d4af9a7",
+    "rps_hl/recognizers/mediapipe_nn.py": "00c5685fef004f64db4ae23709895fbbc6838213e561894ad34c036243756663",
+    "rps_hl/recognizers/tiny_cnn.py": "8ff6c29a5fdf5af31c6786ec8346d02a6e3ae79dc4ca571ecf212aaf70ec4b82",
+    "rps_hl/recognizers/version_a.py": "4eb49a87ea0a23c1d53e8fef5c5dd799f4446c00bd6d381ed631b06213f5306a",
+    "rps_hl/recognizers/version_b.py": "3b525f02184216d9fe6af1dbd95bce0f4f488760cebdeaaadb9dee8b93d5c3cb",
+    "rps_hl/replay.py": "6c12efa15c51e4189544e7893d4ebe102a57451d1153b3b4471380b2594677ec",
+    "rps_hl/types.py": "99dcf66a32b11045a49372ba2d6dbfa175b3fc3197c6e3c03245fae87b2cabe0",
+    "rps_hl/ui.py": "4f2ad17dc71f7b8d25fac9e117779f387f4e416bf2acf6f7a81c7655d504fe43",
+    "rps_hl/video_io.py": "9d8e8466ade1c1d7a6a776ab4821fbd05f6b3c5bd2de2e06b56354978a6313a7"
+  }
+}

@@ -7,9 +7,10 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 
-# Local raw webcam recordings, private captures, and raw per-frame eval dumps
+# Local raw webcam recordings, private captures, pretrained models, and raw eval dumps
 recordings/
 eval_outputs/
+models/
 data/local/
 *.mp4
 *.avi

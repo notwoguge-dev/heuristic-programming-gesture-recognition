@@ -87,7 +87,7 @@ def run_capture(
         session_spec = manifest["场次"][s_idx]
 
     timings = manifest["提示秒数"]
-    prep_s = float(timings["准备"])
+    prep_s = float(session_spec.get("准备秒数", timings["准备"]))
     hold_s = float(timings["保持"])
     retract_s = float(timings["收手"])
     labels_zh = manifest.get("标签", LABEL_ZH)
@@ -237,7 +237,7 @@ def run_capture(
 
                     if elapsed < prep_s:
                         phase = "prepare"
-                        phase_zh = f"准备：{label_zh}"
+                        phase_zh = f"准备：{label_zh}  {prep_s - elapsed:.1f}s"
                         sub_zh = "请将手摆成目标动作，准备进入保持阶段（按 R 可作废并补拍）"
                         phase_ratio = elapsed / prep_s
                     elif elapsed < prep_s + hold_s:
