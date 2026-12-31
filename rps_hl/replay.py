@@ -1,5 +1,8 @@
 """Side-by-side comparison replay viewer for two recognizer versions (e.g. A vs B).
 
+Uses the exact same half-open frame-index intervals [start, end) and session integrity
+validation as evaluate.py.
+
 Controls:
   SPACE   : Pause / Resume
   A / D   : Step previous / next frame (when paused)
@@ -12,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+from typing import Collection
 import cv2
 import numpy as np
 
@@ -19,7 +23,14 @@ from .evaluate import run_recognizer_on_session, score_session
 from .recognizers import get_recognizer
 from .types import LABEL_ZH
 from .ui import draw_cn_texts, render_decision_overlay
-from .video_io import load_session
+from .video_io import LoadedSession, load_session, locate_frame_phase, validate_session_integrity
+
+
+PHASE_ZH = {
+    "prepare": "准备",
+    "hold": "保持",
+    "retract": "收手",
+}
 
 
 def build_side_by_side_frame(
@@ -56,6 +67,35 @@ def build_side_by_side_frame(
     return np.vstack([header, row])
 
 
+def describe_frame_phase(
+    session: LoadedSession,
+    frame_idx: int,
+    disagree_trial_indices: Collection[int] = (),
+) -> tuple[str, str]:
+    """Build replay header lines for `frame_idx` using unified half-open frame intervals."""
+    n_frames = session.num_frames
+    t = float(session.timestamps[frame_idx])
+    phase, tr = locate_frame_phase(session, frame_idx)
+
+    if phase == "calib":
+        return (
+            f"{session.meta['purpose']}·{session.meta['scene']} | 空框校准阶段 | 帧 {frame_idx}/{n_frames - 1} ({t:.2f}s)",
+            "快捷键：空格暂停  A/D逐帧  P/N切片段  J跳到分歧片段  Q退出",
+        )
+    if tr is not None and phase in PHASE_ZH:
+        lbl = tr.get("label_zh", LABEL_ZH.get(tr["label"], tr["label"]))
+        invalid_tag = " [已作废]" if not tr.get("valid", True) else ""
+        disagree_tag = " [A/B 分歧片段]" if tr["trial_idx"] in disagree_trial_indices else ""
+        return (
+            f"{session.meta['purpose']}·{session.meta['scene']} | 片段 #{tr['trial_idx']:02d} {lbl} ({PHASE_ZH[phase]}){invalid_tag} | 帧 {frame_idx} ({t:.2f}s){disagree_tag}",
+            f"共 {len(disagree_trial_indices)} 个分歧片段 | 空格暂停  A/D逐帧  P/N切片段  J跳到分歧片段  Q退出",
+        )
+    return (
+        f"{session.meta['purpose']}·{session.meta['scene']} | 帧 {frame_idx}/{n_frames - 1} ({t:.2f}s)",
+        "快捷键：空格暂停  A/D逐帧  P/N切片段  J跳到分歧片段  Q退出",
+    )
+
+
 def run_replay(
     session_dir: Path,
     ver_a: str = "A",
@@ -64,7 +104,7 @@ def run_replay(
 ) -> None:
     session = load_session(session_dir)
     frames = session.read_all_frames()
-    timestamps = session.timestamps
+    validate_session_integrity(session, num_decoded_frames=len(frames))
 
     rec_a = get_recognizer(ver_a)
     rec_b = get_recognizer(ver_b)
@@ -81,33 +121,6 @@ def run_replay(
         if ta["first_hold_gesture"] != tb["first_hold_gesture"] or ta["passed"] != tb["passed"]:
             disagree_trial_indices.append(ta["trial_idx"])
 
-    def locate_trial_info(f_idx: int) -> tuple[str, str]:
-        t = float(timestamps[f_idx])
-        cal_end_t = float(session.meta["calibration"]["end_t"])
-        if t <= cal_end_t:
-            return (
-                f"{session.meta['purpose']}·{session.meta['scene']} | 空框校准阶段 | 帧 {f_idx}/{len(frames)-1} ({t:.2f}s)",
-                "快捷键：空格暂停  A/D逐帧  P/N切片段  J跳到分歧片段  Q退出",
-            )
-        for tr in trials:
-            if float(tr["prepare_start_t"]) <= t <= float(tr["end_t"]):
-                if t < float(tr["hold_start_t"]):
-                    phase = "准备"
-                elif t < float(tr["retract_start_t"]):
-                    phase = "保持"
-                else:
-                    phase = "收手"
-                lbl = tr.get("label_zh", LABEL_ZH.get(tr["label"], tr["label"]))
-                tag = " [A/B 分歧片段]" if tr["trial_idx"] in disagree_trial_indices else ""
-                return (
-                    f"{session.meta['purpose']}·{session.meta['scene']} | 片段 #{tr['trial_idx']:02d} {lbl} ({phase}) | 帧 {f_idx} ({t:.2f}s){tag}",
-                    f"共 {len(disagree_trial_indices)} 个分歧片段 | 空格暂停  A/D逐帧  P/N切片段  J跳到分歧片段  Q退出",
-                )
-        return (
-            f"{session.meta['purpose']}·{session.meta['scene']} | 帧 {f_idx}/{len(frames)-1} ({t:.2f}s)",
-            "快捷键：空格暂停  A/D逐帧  P/N切片段  J跳到分歧片段  Q退出",
-        )
-
     if export_path is not None:
         sample = build_side_by_side_frame(frames[0], decs_a[0], decs_b[0], ver_a, ver_b, "init", "init")
         h, w = sample.shape[:2]
@@ -115,24 +128,26 @@ def run_replay(
         export_path.parent.mkdir(parents=True, exist_ok=True)
         fps = float(session.meta["camera"].get("fps_measured", 30.0))
         writer = cv2.VideoWriter(str(export_path), fourcc, fps, (w, h))
-        for i in range(len(frames)):
-            h1, h2 = locate_trial_info(i)
-            canvas = build_side_by_side_frame(frames[i], decs_a[i], decs_b[i], ver_a, ver_b, h1, h2)
-            writer.write(canvas)
-        writer.release()
+        try:
+            for i in range(len(frames)):
+                h1, h2 = describe_frame_phase(session, i, disagree_trial_indices)
+                canvas = build_side_by_side_frame(frames[i], decs_a[i], decs_b[i], ver_a, ver_b, h1, h2)
+                writer.write(canvas)
+        finally:
+            writer.release()
         print(f"已导出并排对比视频：{export_path}")
         return
 
     win = f"Side-by-Side Replay: {ver_a} vs {ver_b}"
     cv2.namedWindow(win, cv2.WINDOW_NORMAL)
-    idx = session.get_calibration_slice()[1]
+    idx = min(session.get_calibration_slice()[1], len(frames) - 1)
     paused = False
     disagree_cursor = -1
 
     try:
         while True:
             idx = max(0, min(idx, len(frames) - 1))
-            h1, h2 = locate_trial_info(idx)
+            h1, h2 = describe_frame_phase(session, idx, disagree_trial_indices)
             canvas = build_side_by_side_frame(frames[idx], decs_a[idx], decs_b[idx], ver_a, ver_b, h1, h2)
             cv2.imshow(win, canvas)
 
@@ -149,7 +164,7 @@ def run_replay(
                 paused = True
                 idx = min(len(frames) - 1, idx + 1)
             elif key == ord("n") and trials:
-                next_t = next((t for t in trials if int(t["hold_start_frame"]) > idx), trials[0])
+                next_t = next((t for t in trials if int(t["prepare_start_frame"]) > idx), trials[0])
                 idx = int(next_t["prepare_start_frame"])
             elif key == ord("p") and trials:
                 prev_t = next((t for t in reversed(trials) if int(t["prepare_start_frame"]) < idx), trials[-1])

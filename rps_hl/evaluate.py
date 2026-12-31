@@ -1,4 +1,9 @@
-"""Independent blind offline evaluator implementing the exact scoring rules in 研究方案.md."""
+"""Independent blind offline evaluator implementing the exact scoring rules in 研究方案.md.
+
+Phase slicing strictly uses half-open frame-index intervals [start, end) shared with replay.py.
+Latency is computed from raw unrounded timestamps in timestamps.npy.
+Anomalous sessions raise SessionIntegrityError and never produce valid scores or output files.
+"""
 
 from __future__ import annotations
 
@@ -10,8 +15,13 @@ import time
 from typing import Any
 
 from .recognizers import get_recognizer
-from .types import FrameDecision, LABEL_ZH, NEGATIVE_LABELS, Recognizer, TARGET_LABELS
-from .video_io import LoadedSession, load_session
+from .types import FrameDecision, LABEL_ZH, Recognizer, TARGET_LABELS
+from .video_io import (
+    LoadedSession,
+    get_trial_frame_bounds,
+    load_session,
+    validate_session_integrity,
+)
 
 
 DEFAULT_EVAL_ROOT = Path("eval_outputs")
@@ -23,15 +33,12 @@ def run_recognizer_on_session(
 ) -> tuple[list[FrameDecision], float]:
     """Run a recognizer strictly blind across the full session in chronological order.
 
+    Validates video/timestamp/interval integrity first; never silently truncates.
     Returns `(decisions_for_all_frames, total_step_runtime_seconds)`.
-    Calibration frames produce placeholder empty decisions (not scored).
     """
     frames = session.read_all_frames()
+    validate_session_integrity(session, num_decoded_frames=len(frames))
     timestamps = session.timestamps
-    if len(frames) != len(timestamps):
-        n = min(len(frames), len(timestamps))
-        frames = frames[:n]
-        timestamps = timestamps[:n]
 
     cal_start, cal_end = session.get_calibration_slice()
     calib_frames = frames[cal_start:cal_end]
@@ -39,7 +46,7 @@ def run_recognizer_on_session(
     recognizer.reset(calib_frames, calib_ts)
 
     decisions: list[FrameDecision] = []
-    for idx in range(cal_end):
+    for _ in range(cal_end):
         decisions.append(
             FrameDecision(
                 gesture=None,
@@ -63,7 +70,11 @@ def score_session(
     decisions: list[FrameDecision],
     step_runtime_s: float,
 ) -> dict[str, Any]:
-    """Score per-trial accuracy, false triggers, transition false triggers, and latency."""
+    """Score per-trial accuracy, false triggers, transition false triggers, and latency.
+
+    Uses half-open frame-index intervals [start, end) and raw timestamps from timestamps.npy.
+    """
+    validate_session_integrity(session, num_decoded_frames=len(decisions))
     timestamps = session.timestamps
     n_frames = len(decisions)
     trial_reports: list[dict[str, Any]] = []
@@ -84,29 +95,26 @@ def score_session(
 
         label = tr["label"]
         is_target = label in TARGET_LABELS
-        p_t = float(tr["prepare_start_t"])
-        h_t = float(tr["hold_start_t"])
-        r_t = float(tr["retract_start_t"])
-        e_t = float(tr["end_t"])
+        p_f, h_f, r_f, e_f = get_trial_frame_bounds(tr)
 
-        prep_triggers: list[tuple[float, str]] = []
-        hold_triggers: list[tuple[float, str]] = []
-        retract_triggers: list[tuple[float, str]] = []
+        prep_triggers: list[tuple[int, float, str]] = []
+        hold_triggers: list[tuple[int, float, str]] = []
+        retract_triggers: list[tuple[int, float, str]] = []
 
-        for idx in range(n_frames):
-            t = float(timestamps[idx])
-            if t < p_t:
-                continue
-            if t >= e_t:
-                break
+        for idx in range(p_f, h_f):
             dec = decisions[idx]
             if dec.confirmed and dec.gesture is not None:
-                if t < h_t:
-                    prep_triggers.append((t, dec.gesture))
-                elif t < r_t:
-                    hold_triggers.append((t, dec.gesture))
-                else:
-                    retract_triggers.append((t, dec.gesture))
+                prep_triggers.append((idx, float(timestamps[idx]), dec.gesture))
+
+        for idx in range(h_f, r_f):
+            dec = decisions[idx]
+            if dec.confirmed and dec.gesture is not None:
+                hold_triggers.append((idx, float(timestamps[idx]), dec.gesture))
+
+        for idx in range(r_f, e_f):
+            dec = decisions[idx]
+            if dec.confirmed and dec.gesture is not None:
+                retract_triggers.append((idx, float(timestamps[idx]), dec.gesture))
 
         prep_ft = len(prep_triggers) > 0
         retract_ft = len(retract_triggers) > 0
@@ -115,9 +123,11 @@ def score_session(
         if retract_ft:
             retract_false_triggers += 1
 
-        first_hold_t = hold_triggers[0][0] if hold_triggers else None
-        first_hold_g = hold_triggers[0][1] if hold_triggers else None
-        latency_s = round(first_hold_t - h_t, 4) if first_hold_t is not None else None
+        hold_origin_t = float(timestamps[h_f])
+        first_hold_frame = hold_triggers[0][0] if hold_triggers else None
+        first_hold_t = hold_triggers[0][1] if hold_triggers else None
+        first_hold_g = hold_triggers[0][2] if hold_triggers else None
+        latency_s = float(first_hold_t - hold_origin_t) if first_hold_t is not None else None
 
         if is_target:
             target_total += 1
@@ -151,19 +161,24 @@ def score_session(
                 "is_target": is_target,
                 "outcome": outcome,
                 "passed": is_pass,
+                "first_hold_frame": first_hold_frame,
                 "first_hold_gesture": first_hold_g,
-                "first_hold_t": round(first_hold_t, 4) if first_hold_t is not None else None,
+                "first_hold_t": first_hold_t,
                 "latency_s": latency_s,
                 "prep_false_trigger": prep_ft,
-                "prep_first_gesture": prep_triggers[0][1] if prep_triggers else None,
+                "prep_first_gesture": prep_triggers[0][2] if prep_triggers else None,
                 "retract_false_trigger": retract_ft,
-                "retract_first_gesture": retract_triggers[0][1] if retract_triggers else None,
-                "hold_start_t": h_t,
-                "retract_start_t": r_t,
+                "retract_first_gesture": retract_triggers[0][2] if retract_triggers else None,
+                "prepare_start_frame": p_f,
+                "hold_start_frame": h_f,
+                "retract_start_frame": r_f,
+                "end_frame": e_f,
+                "hold_start_t": hold_origin_t,
+                "retract_start_t": float(timestamps[r_f]) if r_f < n_frames else float(timestamps[-1]),
             }
         )
 
-    cal_start, cal_end = session.get_calibration_slice()
+    _, cal_end = session.get_calibration_slice()
     eval_frames = max(1, n_frames - cal_end)
     fps_proc = eval_frames / step_runtime_s if step_runtime_s > 0 else 0.0
 
@@ -183,7 +198,7 @@ def score_session(
             "prep_false_triggers": prep_false_triggers,
             "retract_false_triggers": retract_false_triggers,
             "median_correct_latency_s": (
-                round(statistics.median(correct_latencies), 4) if correct_latencies else None
+                float(statistics.median(correct_latencies)) if correct_latencies else None
             ),
             "processing_fps": round(fps_proc, 1),
             "evaluated_frames": eval_frames,
@@ -211,7 +226,7 @@ def evaluate_and_save(
 
     with (out_dir / "frames.jsonl").open("w", encoding="utf-8") as f:
         for idx, dec in enumerate(decisions):
-            ts = float(session.timestamps[idx]) if idx < len(session.timestamps) else 0.0
+            ts = float(session.timestamps[idx])
             f.write(json.dumps(dec.to_log_dict(idx, ts), ensure_ascii=False) + "\n")
 
     return summary
