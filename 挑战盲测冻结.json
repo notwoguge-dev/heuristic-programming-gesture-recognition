@@ -1,0 +1,46 @@
+{
+  "author": "杨林",
+  "created_at": "2026-12-31T18:09:47",
+  "manifest": "挑战盲测清单.json",
+  "primary_pair": [
+    "FUSION_HL",
+    "MP_S"
+  ],
+  "versions": [
+    "FUSION_HL",
+    "MP_S",
+    "FUSION",
+    "B",
+    "CNN"
+  ],
+  "candidate": "FUSION_HL",
+  "confirmation": {
+    "stable_s": 0.35,
+    "max_gap_s": 0.2
+  },
+  "scoring_rules": "保持期左闭右开帧区间首次确认定生死，首次错后改对仍算错，无输出记漏判；负例保持期触发即该段失败；准备与收手另列；综合通过数=正例首次正确+负例正确拒识；FUSION_HL 综合通过数严格大于 MP_S 才算超过，同分记平局，速度不破平。",
+  "dependencies": {
+    "python": "3.14.10",
+    "cv2": "5.1.0",
+    "numpy": "2.6.0",
+    "torch": "2.16.0+cpu",
+    "mediapipe": "1.5.0",
+    "PIL": "13.0.0"
+  },
+  "sha256": {
+    "challenge_blind.py": "edb20d0b806b9d2c60dde5d9106271e26849e1528754bee02b3349f9b30ca83a",
+    "挑战盲测清单.json": "1040a1f2b24ef887c11a1733375a15f4a85642837848fa4e66a3a6f9c8424836",
+    "rps_hl/recognizers/fusion_hl.py": "59c3f8491a6cc1d2e154b7a239e7fd310b469edf41fbad80c2236324fb2d3995",
+    "rps_hl/recognizers/fusion.py": "c94b75823d0a796423d7428e3d0ab08270e16f0394625d71518945357d4af9a7",
+    "rps_hl/recognizers/version_a.py": "4eb49a87ea0a23c1d53e8fef5c5dd799f4446c00bd6d381ed631b06213f5306a",
+    "rps_hl/recognizers/version_b.py": "3b525f02184216d9fe6af1dbd95bce0f4f488760cebdeaaadb9dee8b93d5c3cb",
+    "rps_hl/recognizers/tiny_cnn.py": "8ff6c29a5fdf5af31c6786ec8346d02a6e3ae79dc4ca571ecf212aaf70ec4b82",
+    "rps_hl/recognizers/mediapipe_nn.py": "00c5685fef004f64db4ae23709895fbbc6838213e561894ad34c036243756663",
+    "rps_hl/evaluate.py": "d60ddbe63fe8d8bda2e791d67cce4507bbe93b695e5c9c139cda9479fb1eac43",
+    "rps_hl/capture.py": "615e14b2e07591fd117489aa0f8ec2550771ef45981a996b9c4e684d142baae3",
+    "rps_hl/video_io.py": "9d8e8466ade1c1d7a6a776ab4821fbd05f6b3c5bd2de2e06b56354978a6313a7",
+    "rps_hl/types.py": "99dcf66a32b11045a49372ba2d6dbfa175b3fc3197c6e3c03245fae87b2cabe0",
+    "models/tiny_rps.pt": "37475e2d2188c8b56bd896a28289319b19a3ed6121c59734a8e1cc37d9bb756f",
+    "models/gesture_recognizer.task": "97952348cf6a6a4915c2ea1496b4b37ebabc50cbbf80571435643c455f2b0482"
+  }
+}

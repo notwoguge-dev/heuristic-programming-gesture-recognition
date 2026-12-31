@@ -1,0 +1,222 @@
+{
+  "version_a": "A",
+  "version_b": "B",
+  "aggregate_a": {
+    "target_correct": 5,
+    "target_total": 12,
+    "neg_ft": 4,
+    "neg_total": 12,
+    "prep_ft": 12,
+    "retract_ft": 11
+  },
+  "aggregate_b": {
+    "target_correct": 10,
+    "target_total": 12,
+    "neg_ft": 2,
+    "neg_total": 12,
+    "prep_ft": 12,
+    "retract_ft": 11
+  },
+  "shared_correct_count": 5,
+  "shared_median_latency_a_s": 0.0,
+  "shared_median_latency_b_s": 0.0,
+  "verdict": "REPLACE_WITH_B",
+  "verdict_zh": "采纳 B（严格改进：正例 +5，负例误触发 -2）",
+  "per_session": [
+    {
+      "session_id": "s3_揭晓_日常重拍_20261231_171101",
+      "purpose": "揭晓",
+      "scene": "日常重拍",
+      "fixed": [
+        {
+          "trial_idx": 0,
+          "label": "relaxed",
+          "label_zh": "随手",
+          "a_outcome": "false_trigger",
+          "a_pred": "scissors",
+          "b_outcome": "rejected",
+          "b_pred": null
+        },
+        {
+          "trial_idx": 5,
+          "label": "rock",
+          "label_zh": "石头",
+          "a_outcome": "missed",
+          "a_pred": null,
+          "b_outcome": "correct",
+          "b_pred": "rock"
+        },
+        {
+          "trial_idx": 7,
+          "label": "relaxed",
+          "label_zh": "随手",
+          "a_outcome": "false_trigger",
+          "a_pred": "scissors",
+          "b_outcome": "rejected",
+          "b_pred": null
+        }
+      ],
+      "regressed": [],
+      "both_failed": [
+        {
+          "trial_idx": 2,
+          "label": "cup",
+          "label_zh": "拿杯",
+          "a_outcome": "false_trigger",
+          "a_pred": "paper",
+          "b_outcome": "false_trigger",
+          "b_pred": "rock"
+        }
+      ],
+      "disagreements": [
+        {
+          "trial_idx": 0,
+          "label": "relaxed",
+          "label_zh": "随手",
+          "a_outcome": "false_trigger",
+          "a_pred": "scissors",
+          "b_outcome": "rejected",
+          "b_pred": null
+        },
+        {
+          "trial_idx": 2,
+          "label": "cup",
+          "label_zh": "拿杯",
+          "a_outcome": "false_trigger",
+          "a_pred": "paper",
+          "b_outcome": "false_trigger",
+          "b_pred": "rock"
+        },
+        {
+          "trial_idx": 5,
+          "label": "rock",
+          "label_zh": "石头",
+          "a_outcome": "missed",
+          "a_pred": null,
+          "b_outcome": "correct",
+          "b_pred": "rock"
+        },
+        {
+          "trial_idx": 7,
+          "label": "relaxed",
+          "label_zh": "随手",
+          "a_outcome": "false_trigger",
+          "a_pred": "scissors",
+          "b_outcome": "rejected",
+          "b_pred": null
+        }
+      ]
+    },
+    {
+      "session_id": "s4_揭晓_换光线_20261231_171251",
+      "purpose": "揭晓",
+      "scene": "换光线",
+      "fixed": [
+        {
+          "trial_idx": 2,
+          "label": "scissors",
+          "label_zh": "剪刀",
+          "a_outcome": "missed",
+          "a_pred": null,
+          "b_outcome": "correct",
+          "b_pred": "scissors"
+        },
+        {
+          "trial_idx": 3,
+          "label": "paper",
+          "label_zh": "布",
+          "a_outcome": "missed",
+          "a_pred": null,
+          "b_outcome": "correct",
+          "b_pred": "paper"
+        },
+        {
+          "trial_idx": 7,
+          "label": "paper",
+          "label_zh": "布",
+          "a_outcome": "missed",
+          "a_pred": null,
+          "b_outcome": "correct",
+          "b_pred": "paper"
+        },
+        {
+          "trial_idx": 11,
+          "label": "scissors",
+          "label_zh": "剪刀",
+          "a_outcome": "missed",
+          "a_pred": null,
+          "b_outcome": "correct",
+          "b_pred": "scissors"
+        }
+      ],
+      "regressed": [],
+      "both_failed": [
+        {
+          "trial_idx": 0,
+          "label": "relaxed",
+          "label_zh": "随手",
+          "a_outcome": "false_trigger",
+          "a_pred": "scissors",
+          "b_outcome": "false_trigger",
+          "b_pred": "scissors"
+        },
+        {
+          "trial_idx": 5,
+          "label": "rock",
+          "label_zh": "石头",
+          "a_outcome": "missed",
+          "a_pred": null,
+          "b_outcome": "missed",
+          "b_pred": null
+        },
+        {
+          "trial_idx": 9,
+          "label": "rock",
+          "label_zh": "石头",
+          "a_outcome": "missed",
+          "a_pred": null,
+          "b_outcome": "missed",
+          "b_pred": null
+        }
+      ],
+      "disagreements": [
+        {
+          "trial_idx": 2,
+          "label": "scissors",
+          "label_zh": "剪刀",
+          "a_outcome": "missed",
+          "a_pred": null,
+          "b_outcome": "correct",
+          "b_pred": "scissors"
+        },
+        {
+          "trial_idx": 3,
+          "label": "paper",
+          "label_zh": "布",
+          "a_outcome": "missed",
+          "a_pred": null,
+          "b_outcome": "correct",
+          "b_pred": "paper"
+        },
+        {
+          "trial_idx": 7,
+          "label": "paper",
+          "label_zh": "布",
+          "a_outcome": "missed",
+          "a_pred": null,
+          "b_outcome": "correct",
+          "b_pred": "paper"
+        },
+        {
+          "trial_idx": 11,
+          "label": "scissors",
+          "label_zh": "剪刀",
+          "a_outcome": "missed",
+          "a_pred": null,
+          "b_outcome": "correct",
+          "b_pred": "scissors"
+        }
+      ]
+    }
+  ]
+}
