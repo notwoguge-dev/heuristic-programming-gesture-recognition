@@ -1,0 +1,28 @@
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local raw webcam recordings & private captures (never commit per 研究方案.md)
+recordings/
+data/local/
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Third-party upstream repos (with nested .git), papers, and dataset archives
+# Use 资料库/来源清单.csv and 资料库/复核资料.py for provenance & local verification
+资料库/01_原作/
+资料库/02_论文/
+资料库/03_数据与工具/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

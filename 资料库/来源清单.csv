@@ -1,0 +1,24 @@
+﻿本地路径,来源,类型,校验值,归档日期,整理人
+01_原作/beating-neural-nets,https://github.com/Trinkle23897/beating-neural-nets.git,Git commit,0a8b3111993b4d71584fcee4a73641dab42c0d54,2026-12-31,杨林
+01_原作/learning-beyond-gradients,https://github.com/Trinkle23897/learning-beyond-gradients.git,Git commit,7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15,2026-12-31,杨林
+03_数据与工具/指计数参考,https://github.com/yanis-fellache/Finger-Detection-with-Computer-Vision.git,Git commit,fe08ad519430b6309b32986e6e700d06f396fbdc,2026-12-31,杨林
+01_原作/LBG_实验引用版.md,https://raw.githubusercontent.com/Trinkle23897/learning-beyond-gradients/01505855120ba5fe801fc0f701b42b7c4594ff81/learning-beyond-gradient.md,SHA-256,411dce9b86f65303905f98ad25813e662d3d076d71b9e1444ecb6c4807384b9e,2026-12-31,杨林
+02_论文/Fisher_Vector_IJCV2013.pdf,https://pure.uva.nl/ws/files/19494509/SanchezIJCV2013.pdf,SHA-256,e57fa87a96cec0fe8bdf59688a0c95a125f2a89c0052d51e9306d56a5de4eb07,2026-12-31,杨林
+02_论文/HL视觉扩展_2612.48653.pdf,https://arxiv.org/pdf/2612.48653,SHA-256,cc619d8e69c980c28ed281a8273e4876ca71196579de07cbcac6aeac0486b01c,2026-12-31,杨林
+02_论文/HOG_CVPR2005.pdf,https://sites.cc.gatech.edu/computing/classes/AY2016/cs4476_fall/proj5/papers/dalal_triggs_cvpr_2005.pdf,SHA-256,5667cb12b4dfe19b4e70668a24ca7aff61faaa35c84c9c45ab67ca42bd47a15c,2026-12-31,杨林
+02_论文/HOG手势_988.pdf,https://mdpi-res.com/d_attachment/electronics/electronics-11-00988/article_deploy/electronics-11-00988.pdf,SHA-256,362f7c10a02d9d12edb4da0d0b2b8d412b2353d8faacf99334bc9c107b716a47,2026-12-31,杨林
+02_论文/HaGRID_2206.08219.pdf,https://arxiv.org/pdf/2206.08219,SHA-256,ef0ee0ee9bc51097c8485c05d23468402088ccdaff5e78c1c17417ae52b00f7a,2026-12-31,杨林
+02_论文/HaGRIDv2_2412.01508.pdf,https://arxiv.org/pdf/2412.01508,SHA-256,83134cd19decb87ecf08c4225839f534139fe5f41c0cf0ef652d1c97c7921e4c,2026-12-31,杨林
+02_论文/IPN_Hand_2005.02134.pdf,https://arxiv.org/pdf/2005.02134,SHA-256,96825ca7fd5cb7df77efd85452346dabb416c06c4fe7fa3ad442185378609570,2026-12-31,杨林
+02_论文/MediaPipe_Hands_2006.10214.pdf,https://arxiv.org/pdf/2006.10214,SHA-256,4104e4288fe4c65b6f7bd0b7584a1c53863b71337b895856a53950c382439ded,2026-12-31,杨林
+02_论文/剪影凸缺陷_VISAPP2006.pdf,https://www.scitepress.org/Papers/2006/13761/13761.pdf,SHA-256,88f9b446509e78e3265d4472d20fad3d0896af6db598e1c565fd9d5dc06f567d,2026-12-31,杨林
+03_数据与工具/HL扩展_LICENSE.txt,https://raw.githubusercontent.com/giogio444/heuristic-learning/main/LICENSE,SHA-256,61ac9bc1ab62f801f8d61fbaa33a5e32d4466f279a92d22761b925b472cc3b49,2026-12-31,杨林
+03_数据与工具/HL扩展_README.md,https://raw.githubusercontent.com/giogio444/heuristic-learning/main/README.md,SHA-256,b8cd6e40555f58edaf8c4ed7331ccaed7d6cb2dba618016abefb4779613fc8b9,2026-12-31,杨林
+03_数据与工具/HL扩展_中文说明.md,https://raw.githubusercontent.com/giogio444/heuristic-learning/main/README.zh-CN.md,SHA-256,10b1b50e8b9c32fe4b2e64607e046b2a3d646d843424233963e6e9db48d378e5,2026-12-31,杨林
+03_数据与工具/HL扩展_实验策略.md,https://raw.githubusercontent.com/giogio444/heuristic-learning/main/skills/heuristic-learning/SKILL.md,SHA-256,ceaf5728de9d12aec9b06e3dfc0a30f56bae4d309a7b011696162209f7228db4,2026-12-31,杨林
+03_数据与工具/HL扩展_评估.md,https://raw.githubusercontent.com/giogio444/heuristic-learning/main/docs/evaluation.md,SHA-256,6960dad957731a5f4ceea8571fca81946660d0368feea9d93eba48630d500404,2026-12-31,杨林
+03_数据与工具/HaGRID_README.md,https://raw.githubusercontent.com/hukenovs/hagrid/master/README.md,SHA-256,87a95c43ca6b2e2b3069bfa14d1074009020a5593641dfba4fec482ec01b39cc,2026-12-31,杨林
+03_数据与工具/HaGRID_许可.pdf,https://raw.githubusercontent.com/hukenovs/hagrid/master/license/en_us.pdf,SHA-256,14f4845e9c8d3de875cbac4139491da368ab1040a7f565e02894477279134d22,2026-12-31,杨林
+03_数据与工具/MediaPipe_LICENSE.txt,https://raw.githubusercontent.com/google-ai-edge/mediapipe-samples/main/LICENSE,SHA-256,e2d17c15aaea3a55ff77279e3d895dcbd68baa1b128e4ac9086126ab1d7235f6,2026-12-31,杨林
+03_数据与工具/MediaPipe_RPS样例.zip,https://storage.googleapis.com/mediapipe-tasks/gesture_recognizer/rps_data_sample.zip,SHA-256,869156b6e40854d508b016c0da22b7899f08d3cefb115c4de0d12a07b7a3afd6,2026-12-31,杨林
+03_数据与工具/MediaPipe_识别示例.ipynb,https://raw.githubusercontent.com/google-ai-edge/mediapipe-samples/main/examples/gesture_recognizer/python/gesture_recognizer.ipynb,SHA-256,aea7052e0cd7ec0c56c8c0284535e9b653221a5117b1585647c4636fd0040c5c,2026-12-31,杨林

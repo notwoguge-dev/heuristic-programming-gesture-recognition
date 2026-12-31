@@ -1,0 +1,7 @@
+整理与复核　杨林｜只核对已发布的记录和样例，不运行上游代码。
+归档来源核对通过 23 项。论文 PDF 9 篇。
+imagenet/6.2/evaluation/v2.csv.gz Top-1 4420/10000 = 44.200%，Top-5 6522/10000 = 65.220%
+imagenet/6.2/evaluation/valid.csv.gz Top-1 29648/50000 = 59.296%，Top-5 39727/50000 = 79.454%
+imagenet/6.3/evaluation/v2.csv.gz Top-1 5212/10000 = 52.120%，Top-5 7143/10000 = 71.430%
+imagenet/6.3/evaluation/valid.csv.gz Top-1 32997/50000 = 65.994%，Top-5 41948/50000 = 83.896%
+样例解码 500 张，按文件 SHA-256 去重 500 张。 {'none': 125, 'paper': 125, 'rock': 125, 'scissors': 125}

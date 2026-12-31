@@ -1,0 +1,92 @@
+{
+  "作者": "杨林",
+  "用途": "采集与独立评分。识别程序只能读取手部画面，不能读取本文件。",
+  "状态": "拟定，未采集",
+  "提示秒数": {
+    "准备": 2,
+    "保持": 2,
+    "收手": 1
+  },
+  "标签": {
+    "rock": "石头",
+    "scissors": "剪刀",
+    "paper": "布",
+    "empty": "空框",
+    "relaxed": "随手",
+    "cup": "拿杯"
+  },
+  "场次": [
+    {
+      "用途": "开发",
+      "场景": "日常",
+      "提示顺序": [
+        "empty",
+        "relaxed",
+        "scissors",
+        "rock",
+        "cup",
+        "paper",
+        "scissors",
+        "empty",
+        "relaxed",
+        "paper",
+        "rock",
+        "cup"
+      ]
+    },
+    {
+      "用途": "开发",
+      "场景": "换距离",
+      "提示顺序": [
+        "empty",
+        "relaxed",
+        "scissors",
+        "paper",
+        "cup",
+        "rock",
+        "scissors",
+        "empty",
+        "cup",
+        "rock",
+        "relaxed",
+        "paper"
+      ]
+    },
+    {
+      "用途": "揭晓",
+      "场景": "日常重拍",
+      "提示顺序": [
+        "relaxed",
+        "paper",
+        "cup",
+        "scissors",
+        "empty",
+        "rock",
+        "paper",
+        "relaxed",
+        "scissors",
+        "empty",
+        "rock",
+        "cup"
+      ]
+    },
+    {
+      "用途": "揭晓",
+      "场景": "换光线",
+      "提示顺序": [
+        "relaxed",
+        "empty",
+        "scissors",
+        "paper",
+        "cup",
+        "rock",
+        "empty",
+        "paper",
+        "cup",
+        "rock",
+        "relaxed",
+        "scissors"
+      ]
+    }
+  ]
+}
