@@ -7,8 +7,9 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 
-# Local raw webcam recordings & private captures (never commit per 研究方案.md)
+# Local raw webcam recordings, private captures, and raw per-frame eval dumps
 recordings/
+eval_outputs/
 data/local/
 *.mp4
 *.avi
